@@ -1,16 +1,18 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
-//
+// Emberfall — a roguelike deck-building card climb (Node 22, standard library only).
+// The playable game lives in game/: plain static files a desktop browser loads offline
+// (game/index.html plus its ES modules, no library and no network request). You are Wren
+// the Ashwalker, climbing nine floors of a burning tower: pick a path each floor (battle,
+// elite, campfire, strange door), draft cards after victories, collect relics and potions,
+// build combo momentum in battle, and face the Pyre Lord on the ninth floor.
+// This entrypoint hands the entry in: it copies game/ and screenshots/ from beside this
+// file to /output and writes /output/dossier.json, the summary the judge reads, with the
+// vendored make.fun library. Screenshots: 1-battle.jpg is the cover, then title, victory
+// and defeat renders of the real game.
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+const ENTRY_NAME = 'Emberfall — a roguelike card climb';
+const ENTRY_BLURB = 'Nine floors, 28 cards, combo momentum, potions, events, curses and the Pyre Lord.';
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -168,7 +170,7 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
   } catch {
     // A file that went away mid-walk: buildDossier's own words below still name what it refused.
   }
-  if (found.length === 0) return `main.ts: no dossier.json written: ${err.message}`;
+  if (found.length === 0) return `main.ts (${ENTRY_NAME}): no dossier.json written: ${err.message} — ${ENTRY_BLURB}`;
   return [
     `main.ts: no dossier.json written: buildDossier refuses this entry (${found.length === 1 ? '1 reason' : `${found.length} reasons`}):`,
     ...found.map((line) => `  ${line}`),
